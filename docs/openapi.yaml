@@ -1,0 +1,53 @@
+openapi: 3.0.3
+info:
+  title: Enterprise HRMS API Specification
+  description: OpenAPI 3.0 specification for the decoupled Enterprise HRMS REST API.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8000/api/v1
+    description: Local Development Server
+paths:
+  /auth/login:
+    post:
+      summary: User Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+              properties:
+                email:
+                  type: string
+                  example: admin@hrms.com
+                password:
+                  type: string
+                  example: password
+      responses:
+        '200':
+          description: Successful authentication
+  /employees:
+    get:
+      summary: List Employees
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of employees with pagination
+  /attendance/clock-in:
+    post:
+      summary: Clock-in employee attendance with GPS
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Attendance record created
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
